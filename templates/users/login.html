@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Kirish</title></head>
+<body>
+    <h2>Tizimga kirish</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Kirish</button>
+    </form>
+    <p>Akkauntingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'ting</a></p>
+</body>
+</html>
