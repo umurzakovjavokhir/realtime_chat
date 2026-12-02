@@ -1,13 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head><title>Kirish</title></head>
-<body>
-    <h2>Tizimga kirish</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Kirish</button>
-    </form>
-    <p>Akkauntingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'ting</a></p>
-</body>
-</html>
+{% extends 'users/auth_base.html' %}
+
+{% block title %}Kirish{% endblock %}
+{% block heading %}Tizimga kirish{% endblock %}
+{% block subtitle %}Davom etish uchun foydalanuvchi nomi va parolingizni kiriting{% endblock %}
+{% block button %}Kirish{% endblock %}
+{% block switch %}Akkauntingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'ting</a>{% endblock %}

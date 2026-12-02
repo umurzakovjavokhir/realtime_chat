@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} · Telegram Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #fff;
+            background: #0e1621;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(82, 136, 193, 0.18), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(75, 163, 227, 0.14), transparent 45%),
+                radial-gradient(#172533 1px, transparent 0);
+            background-size: auto, auto, 16px 16px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(23, 33, 43, 0.92);
+            border: 1px solid #242f3d;
+            border-radius: 18px;
+            padding: 36px 32px 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            animation: rise 0.45s ease-out;
+        }
+        @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+        .logo {
+            width: 84px; height: 84px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4ba3e3, #2b5278);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 38px; color: #fff;
+            box-shadow: 0 8px 24px rgba(75, 163, 227, 0.35);
+        }
+        .logo i { transform: translateX(-2px); }
+
+        h1 { text-align: center; font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+        .subtitle { text-align: center; font-size: 14px; color: #7f91a4; margin-bottom: 28px; line-height: 1.5; }
+
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 13px; color: #7f91a4; margin-bottom: 6px; font-weight: 500; }
+
+        .input-box {
+            position: relative;
+            display: flex; align-items: center;
+            background: #242f3d;
+            border: 1.5px solid transparent;
+            border-radius: 12px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .input-box:focus-within { border-color: #4ba3e3; background: #1e2a37; }
+        .input-box.has-error { border-color: #e53935; }
+        .input-box > i.lead { color: #7f91a4; padding-left: 14px; font-size: 15px; width: 32px; }
+        .input-box:focus-within > i.lead { color: #4ba3e3; }
+
+        .input-box input {
+            flex: 1; min-width: 0;
+            background: transparent; border: none; outline: none;
+            color: #fff; font-size: 15px;
+            padding: 13px 14px 13px 6px;
+        }
+        .input-box input::placeholder { color: #5d6d7e; }
+        .input-box input:-webkit-autofill {
+            -webkit-text-fill-color: #fff;
+            -webkit-box-shadow: 0 0 0 40px #242f3d inset;
+            caret-color: #fff;
+        }
+
+        .toggle-pass {
+            background: none; border: none; cursor: pointer;
+            color: #7f91a4; font-size: 15px; padding: 0 14px; height: 100%;
+        }
+        .toggle-pass:hover { color: #fff; }
+
+        .help { font-size: 12px; color: #5d6d7e; margin-top: 6px; line-height: 1.45; }
+        .help ul { padding-left: 16px; }
+        .error { font-size: 12px; color: #ff6b6b; margin-top: 6px; }
+        .error ul { list-style: none; }
+
+        .alert {
+            background: rgba(229, 57, 53, 0.12);
+            border: 1px solid rgba(229, 57, 53, 0.4);
+            color: #ff8a80;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .alert ul { list-style: none; }
+
+        .btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px;
+            border: none; border-radius: 12px;
+            background: linear-gradient(135deg, #4ba3e3, #3a87c8);
+            color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.2s, filter 0.2s;
+            box-shadow: 0 6px 18px rgba(75, 163, 227, 0.3);
+        }
+        .btn:hover { filter: brightness(1.08); box-shadow: 0 8px 24px rgba(75, 163, 227, 0.42); }
+        .btn:active { transform: scale(0.98); }
+
+        .switch { text-align: center; margin-top: 22px; font-size: 14px; color: #7f91a4; }
+        .switch a { color: #4ba3e3; text-decoration: none; font-weight: 500; }
+        .switch a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .auth-card { padding: 28px 20px 22px; border-radius: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="logo"><i class="fa-solid fa-paper-plane"></i></div>
+        <h1>{% block heading %}{% endblock %}</h1>
+        <p class="subtitle">{% block subtitle %}{% endblock %}</p>
+
+        {% if form.non_field_errors %}
+            <div class="alert"><i class="fa-solid fa-circle-exclamation" style="margin-top:2px"></i>{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    <div class="input-box{% if field.errors %} has-error{% endif %}">
+                        {% if 'password' in field.name %}
+                            <i class="fa-solid fa-lock lead"></i>
+                        {% else %}
+                            <i class="fa-solid fa-user lead"></i>
+                        {% endif %}
+                        {{ field }}
+                        {% if 'password' in field.name %}
+                            <button type="button" class="toggle-pass" aria-label="Parolni ko'rsatish"><i class="fa-solid fa-eye"></i></button>
+                        {% endif %}
+                    </div>
+                    {% if field.errors %}<div class="error">{{ field.errors }}</div>{% endif %}
+                    {% if field.help_text and not field.errors %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+                </div>
+            {% endfor %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button type="submit" class="btn">{% block button %}{% endblock %}</button>
+        </form>
+
+        <p class="switch">{% block switch %}{% endblock %}</p>
+    </div>
+
+    <script>
+        document.querySelectorAll('.toggle-pass').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = btn.parentElement.querySelector('input');
+                const icon = btn.querySelector('i');
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                icon.className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+            });
+        });
+    </script>
+</body>
+</html>
