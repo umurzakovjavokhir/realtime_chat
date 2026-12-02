@@ -1,0 +1,203 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Chat Admin{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}" class="brand">
+        <span class="brand-logo"><i class="fa-solid fa-paper-plane"></i></span>
+        <span>Chat Admin</span>
+    </a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* ---------- Rang palitrasi (har doim qorong'i, Telegram uslubi) ---------- */
+    :root, html[data-theme="light"], html[data-theme="dark"], html[data-theme="auto"] {
+        color-scheme: dark;
+        --primary: #4ba3e3;
+        --secondary: #17212b;
+        --accent: #4ba3e3;
+        --primary-fg: #fff;
+
+        --body-fg: #e4ecf2;
+        --body-bg: #0e1621;
+        --body-quiet-color: #7f91a4;
+        --body-medium-color: #a9b8c6;
+        --body-loud-color: #fff;
+
+        --header-color: #fff;
+        --header-branding-color: #fff;
+        --header-bg: #17212b;
+        --header-link-color: #c7d3de;
+
+        --breadcrumbs-fg: #7f91a4;
+        --breadcrumbs-link-fg: #4ba3e3;
+        --breadcrumbs-bg: #111921;
+
+        --link-fg: #4ba3e3;
+        --link-hover-color: #7cc0f0;
+        --link-selected-fg: #7cc0f0;
+
+        --hairline-color: #242f3d;
+        --border-color: #2b3846;
+
+        --error-fg: #ff6b6b;
+        --message-success-bg: rgba(76, 175, 80, 0.15);
+        --message-warning-bg: rgba(255, 193, 7, 0.15);
+        --message-error-bg: rgba(229, 57, 53, 0.15);
+
+        --darkened-bg: #111921;
+        --selected-bg: #22344a;
+        --selected-row: #1d2c3c;
+
+        --button-fg: #fff;
+        --button-bg: #3a87c8;
+        --button-hover-bg: #4ba3e3;
+        --default-button-bg: #4ba3e3;
+        --default-button-hover-bg: #66b3ea;
+        --close-button-bg: #3a4756;
+        --close-button-hover-bg: #4b5a6a;
+        --delete-button-bg: #c62828;
+        --delete-button-hover-bg: #e53935;
+
+        --object-tools-fg: #fff;
+        --object-tools-bg: #2b3846;
+        --object-tools-hover-bg: #3a87c8;
+
+        --font-family-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body { background: #0e1621; background-image: radial-gradient(#172533 1px, transparent 0); background-size: 16px 16px; }
+
+    /* ---------- Header ---------- */
+    #header { padding: 12px 32px; border-bottom: 1px solid #0e1621; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    #site-name .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 19px; color: #fff !important; }
+    .brand-logo {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: linear-gradient(135deg, #4ba3e3, #2b5278);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 16px; box-shadow: 0 4px 12px rgba(75,163,227,0.35);
+    }
+    #user-tools { font-size: 13px; }
+    #user-tools a { border-bottom: none; }
+    #user-tools a:hover { color: #4ba3e3; }
+    .theme-toggle { display: none !important; }
+
+    div.breadcrumbs { padding: 12px 32px; border: none; }
+
+    /* ---------- Kontent ---------- */
+    #content { padding: 24px 32px; }
+    #content h1 { font-weight: 600; color: #fff; }
+
+    .module, #changelist .changelist-form-container, fieldset.module {
+        background: #17212b;
+        border: 1px solid #242f3d;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .module h2, .module caption, .inline-group h2 {
+        background: #1e2a37;
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        padding: 12px 16px;
+    }
+    .module caption a.section { color: #fff; }
+
+    #content-main .module table { width: 100%; }
+    .module th, .module td { padding: 10px 16px; }
+    .dashboard .module table th { width: auto; }
+
+    #content-related .module { background: #17212b; }
+    #recent-actions-module h3 { color: #7f91a4; }
+
+    /* Jadval */
+    #result_list thead th { background: #1e2a37; color: #a9b8c6; border-bottom: 1px solid #242f3d; }
+    #result_list tbody tr:hover td, #result_list tbody tr:hover th { background: #1d2c3c; }
+    td, th { border-bottom-color: #1e2a37; }
+
+    /* Inputlar */
+    input[type=text], input[type=password], input[type=email], input[type=url],
+    input[type=number], input[type=tel], input[type=search], textarea, select, .vTextField {
+        background: #242f3d !important;
+        color: #fff !important;
+        border: 1.5px solid transparent !important;
+        border-radius: 10px !important;
+        padding: 8px 12px !important;
+        transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #4ba3e3 !important; outline: none; }
+
+    /* Tugmalar */
+    .button, input[type=submit], input[type=button], .submit-row input, a.button {
+        border-radius: 10px !important;
+        padding: 9px 18px !important;
+        font-weight: 600;
+        transition: filter 0.2s, transform 0.1s;
+    }
+    .button:active, input[type=submit]:active { transform: scale(0.98); }
+    .submit-row { background: #17212b; border: 1px solid #242f3d; border-radius: 14px; padding: 14px 16px; }
+    .object-tools a { border-radius: 20px; padding: 6px 14px; }
+
+    /* Filtr va qidiruv */
+    #changelist-filter { background: #17212b; border-radius: 14px; border: 1px solid #242f3d; overflow: hidden; }
+    #changelist-filter h2 { background: #1e2a37; }
+    #toolbar { background: #17212b; border-radius: 12px; border: 1px solid #242f3d; margin-bottom: 12px; }
+    #changelist .actions { background: #111921; }
+
+    ul.messagelist li { border-radius: 10px; margin-bottom: 8px; }
+
+    /* Yon menyu */
+    #nav-sidebar { background: #17212b; border-right: 1px solid #242f3d; }
+    #nav-filter { background: #242f3d; border-radius: 10px; }
+    .toggle-nav-sidebar { background: #17212b; border-color: #242f3d; color: #7f91a4; }
+
+    /* ---------- Login sahifasi ---------- */
+    body.login {
+        background-image:
+            radial-gradient(circle at 15% 20%, rgba(82,136,193,0.18), transparent 40%),
+            radial-gradient(circle at 85% 80%, rgba(75,163,227,0.14), transparent 45%),
+            radial-gradient(#172533 1px, transparent 0);
+        background-size: auto, auto, 16px 16px;
+        min-height: 100vh;
+        display: flex; align-items: center; justify-content: center;
+    }
+    body.login #container {
+        background: rgba(23,33,43,0.92);
+        border: 1px solid #242f3d;
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+        overflow: hidden;
+        margin: 0;
+        width: 100%; max-width: 400px;
+    }
+    body.login #header { justify-content: center; background: transparent; box-shadow: none; padding: 32px 24px 8px; }
+    body.login #header #site-name .brand { flex-direction: column; gap: 14px; font-size: 22px; }
+    body.login .brand-logo { width: 72px; height: 72px; font-size: 30px; }
+    body.login #content { padding: 16px 32px 32px; }
+    body.login .form-row { padding: 6px 0; border: none; }
+    body.login .form-row label { color: #7f91a4; font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px; }
+    body.login .form-row input { width: 100% !important; padding: 12px 14px !important; font-size: 15px; }
+    body.login .submit-row { background: none; border: none; padding: 16px 0 0 !important; }
+    body.login .submit-row input {
+        width: 100%;
+        padding: 13px !important;
+        font-size: 15px;
+        background: linear-gradient(135deg, #4ba3e3, #3a87c8);
+        box-shadow: 0 6px 18px rgba(75,163,227,0.3);
+    }
+    body.login .errornote { border-radius: 10px; }
+
+    @media (max-width: 767px) {
+        #header, div.breadcrumbs, #content { padding-left: 16px; padding-right: 16px; }
+    }
+</style>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
